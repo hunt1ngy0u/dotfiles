@@ -1,0 +1,20 @@
+#!/bin/sh
+# Preview untuk Ctrl+T: direktori -> eza tree, .json -> jq, lainnya -> bat
+f="$1"
+
+# Pakai batcat jika bat tidak ada (umum di Debian/Ubuntu)
+BAT=$(command -v bat || command -v batcat)
+
+if [ -d "$f" ]; then
+    eza --tree --level=2 --color=always --icons=auto "$f"
+    exit 0
+fi
+
+case "$f" in
+    *.json)
+        jq -C . "$f" 2>/dev/null || "$BAT" --color=always --style=numbers --line-range=:500 "$f"
+        ;;
+    *)
+        "$BAT" --color=always --style=numbers --line-range=:500 "$f"
+        ;;
+esac
