@@ -1,0 +1,71 @@
+# ~/.config/starship.toml
+# Minimalis, terinspirasi Notion: monokrom, tenang, dengan warna aksen
+# hanya saat dibutuhkan (error atau perubahan git).
+# Ikon memakai Nerd Font (butuh font Nerd Font di terminal).
+# Dokumentasi: https://starship.rs/config/
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+command_timeout = 2000
+
+# Baris 1: konteks (folder, git, bahasa, durasi). Baris 2: tempat mengetik.
+format = """
+$directory$git_branch$git_status$nodejs$python$rust$cmd_duration$line_break$character"""
+
+# Jam di sisi kanan (didukung di zsh dan fish; bash tidak mendukung right_format).
+right_format = "$time"
+
+[directory]
+style = "bold"
+truncation_length = 3
+truncate_to_repo = true
+
+[git_branch]
+symbol = "\uE0A0 "
+style = "fg:#9B9A97"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "fg:#D9730D"
+format = '([$all_status$ahead_behind]($style) )'
+modified = "\uF040 "
+staged = "\uF067 "
+untracked = "\uF128 "
+deleted = "\uF00D "
+conflicted = "\uF071 "
+stashed = "\uF01C "
+ahead = "\uF062 "
+behind = "\uF063 "
+diverged = "\uF062\uF063 "
+
+[nodejs]
+symbol = "\uE718 "
+style = "fg:#9B9A97"
+format = "[$symbol($version )]($style)"
+
+[python]
+symbol = "\uE73C "
+style = "fg:#9B9A97"
+format = "[$symbol($version )]($style)"
+
+[rust]
+symbol = "\uE7A8 "
+style = "fg:#9B9A97"
+format = "[$symbol($version )]($style)"
+
+[cmd_duration]
+min_time = 3000
+style = "fg:#9B9A97"
+format = "[$duration]($style) "
+
+[time]
+disabled = false
+time_format = "%H:%M"
+style = "fg:#9B9A97"
+format = "[$symbol$time]($style)"
+
+[character]
+success_symbol = "[›](bold fg:#2383E2)"
+error_symbol = "[›](bold fg:#E03E3E)"
+vimcmd_symbol = "[‹](bold fg:#9B9A97)"

@@ -1,0 +1,77 @@
+-- ~/.config/nvim/init.lua
+
+-- Opsi dasar
+vim.opt.number = true
+vim.opt.relativenumber = true
+vim.opt.mouse = "a"
+vim.opt.clipboard = "unnamedplus"
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+vim.opt.expandtab = true
+vim.opt.shiftwidth = 4
+vim.opt.tabstop = 4
+vim.opt.softtabstop = 4
+vim.opt.smartindent = true
+vim.opt.wrap = false
+vim.opt.termguicolors = true
+vim.opt.signcolumn = "yes"
+vim.opt.cursorline = true
+vim.opt.scrolloff = 8
+vim.opt.updatetime = 250
+vim.opt.undofile = true
+vim.opt.splitright = true
+vim.opt.splitbelow = true
+
+-- GUI Cursor
+vim.opt.guicursor = "n-v-c:block,i-ci-ve:ver25,r-cr:hor20,o:hor50"
+
+vim.g.mapleader = " "
+
+-- Transparansi
+local transparent_groups = {
+  "Normal", "NormalNC", "NormalFloat", "FloatBorder",
+  "SignColumn", "EndOfBuffer", "LineNr", "CursorLineNr",
+  "StatusLine", "StatusLineNC", "TabLine", "TabLineFill",
+  "Pmenu", "NonText",
+}
+
+local function make_transparent()
+  for _, group in ipairs(transparent_groups) do
+    vim.cmd("highlight " .. group .. " guibg=NONE ctermbg=NONE")
+  end
+end
+
+-- Jalankan ulang setiap kali colorscheme berganti, supaya transparansi tidak hilang
+vim.api.nvim_create_autocmd("ColorScheme", {
+  callback = make_transparent,
+})
+
+-- Colorscheme bawaan (tanpa plugin)
+if not pcall(vim.cmd.colorscheme, "habamax") then
+  vim.cmd.colorscheme("default")
+end
+
+-- Keymap sederhana
+local map = vim.keymap.set
+
+map("i", "jk", "<Esc>", { desc = "Keluar dari insert mode" })
+map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Hapus highlight pencarian" })
+map("n", "<leader>w", "<cmd>write<CR>", { desc = "Simpan file" })
+map("n", "<leader>q", "<cmd>quit<CR>", { desc = "Keluar" })
+
+-- Pindah antar split dengan Ctrl + h/j/k/l
+map("n", "<C-h>", "<C-w>h", { desc = "Pindah ke kiri" })
+map("n", "<C-j>", "<C-w>j", { desc = "Pindah ke bawah" })
+map("n", "<C-k>", "<C-w>k", { desc = "Pindah ke atas" })
+map("n", "<C-l>", "<C-w>l", { desc = "Pindah ke kanan" })
+
+-- Pindah baris visual dengan J/K
+map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Pindah blok ke bawah" })
+map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Pindah blok ke atas" })
+
+-- Highlight saat yank
+vim.api.nvim_create_autocmd("TextYankPost", {
+  callback = function()
+    vim.highlight.on_yank({ timeout = 150 })
+  end,
+})
