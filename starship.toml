@@ -7,7 +7,7 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 add_newline = true
-command_timeout = 2000
+command_timeout = 9000
 
 # Baris 1: konteks (folder, git, bahasa, durasi). Baris 2: tempat mengetik.
 format = """
