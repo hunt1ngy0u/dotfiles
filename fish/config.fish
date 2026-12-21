@@ -2,6 +2,9 @@
 # FISH CONFIGURATION
 # ==========================================
 
+# Homebrew
+/home/linuxbrew/.linuxbrew/bin/brew shellenv fish | source
+
 # Starship Prompt
 starship init fish | source
 
@@ -103,3 +106,4 @@ end
 
 bind \t _fzf_tab
 bind -M insert \t _fzf_tab
+/home/linuxbrew/.linuxbrew/bin/brew shellenv fish | source
