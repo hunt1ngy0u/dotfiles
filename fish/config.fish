@@ -61,7 +61,8 @@ abbr --add la 'eza -a --icons=auto'
 abbr --add ll 'eza -lah --icons=auto --group-directories-first'
 abbr --add lt 'eza --tree --level=2 --icons=auto'
 
-# Navigation
+# General
+abbr --add md mkdir
 abbr --add c clear
 abbr --add .. 'cd ..'
 abbr --add ... 'cd ../..'
@@ -89,8 +90,15 @@ if test -d "$NVM_DIR"
 end
 
 # CXDG_RUNTIME_DIR Configuration 
-if not set -q XDG_RUNTIME_DIR
-    set -gx XDG_RUNTIME_DIR "/run/user/1000"
+set -l runtime_dir "/run/user/"(id -u)
+if not set -q XDG_RUNTIME_DIR; or not test -d "$XDG_RUNTIME_DIR"
+    if test -d "$runtime_dir"; and test -w "$runtime_dir"
+        set -gx XDG_RUNTIME_DIR "$runtime_dir"
+    else
+        set -gx XDG_RUNTIME_DIR "/tmp/xdg-runtime-"(id -u)
+        mkdir -p "$XDG_RUNTIME_DIR"
+        chmod 700 "$XDG_RUNTIME_DIR"
+    end
 end
 
 # **<Tab>: fuzzy completion
