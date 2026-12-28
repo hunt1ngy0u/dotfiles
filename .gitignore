@@ -1,4 +1,4 @@
 herdr/*.log
 herdr/sessions
 herdr/session-snapshots
-herdr/*.json
+herdr/session.json
