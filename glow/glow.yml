@@ -1,0 +1,20 @@
+# style name or JSON path (default "auto")
+style: "dracula"
+# mouse support (TUI-mode only)
+mouse: true
+# use pager to display markdown
+pager: false
+# use tui to display markdown
+tui: false
+# word-wrap at width
+width: 80
+# show all files, including hidden and ignored.
+all: false
+# Show line numbers
+showLineNumbers: true
+# Show images
+images: true
+# load images over the network, i.e. from http(s) URLs. Disabled by default,
+# as fetching them shares your IP address with the image's host. While
+# disabled, remote images render as their URL with a note.
+loadRemoteImages: false

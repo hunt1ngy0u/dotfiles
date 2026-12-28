@@ -6,3 +6,5 @@ auto_switch = false
 
 [ui]
 host_cursor = "native"
+pane_scrollbars = false
+

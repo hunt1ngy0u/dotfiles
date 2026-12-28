@@ -1,2 +1,4 @@
-herdr/herdr-server.log
+herdr/*.log
 herdr/sessions
+herdr/session-snapshots
+herdr/*.json
